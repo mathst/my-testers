@@ -159,6 +159,7 @@ jobs:
         env:
           APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
           BUILD_COMMAND: ${{ inputs.android_build }}
+          PREBUILT_KEY: ${{ secrets.PREBUILT_KEY }}   # decrypts a prebuilt APK that android_build downloads
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
